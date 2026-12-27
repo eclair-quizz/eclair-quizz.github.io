@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Un ami te défie sur Éclair Quiz</title>
+<meta name="description" content="Dix questions de culture générale, les mêmes pour vous deux. Relève le défi.">
+<meta property="og:title" content="Un ami te défie sur Éclair Quiz">
+<meta property="og:description" content="Dix questions de culture générale, les mêmes pour vous deux.">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;background:#FBF8F0;color:#181A1F;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:32px 22px}
+  main{width:100%;max-width:400px;text-align:center}
+  svg{width:58px;height:58px;fill:#C98A00}
+  h1{font:400 2.2rem/1.1 Georgia,"Times New Roman",serif;margin:14px 0 12px;text-wrap:balance}
+  p{color:#5f594b;margin:0 0 22px}
+  a.b{display:block;padding:16px;border-radius:14px;font-weight:600;text-decoration:none;margin-bottom:12px}
+  a.go{background:#181A1F;color:#FFD447} a.st{color:#181A1F;border:1px solid #C9A65A}
+  .c{margin:26px 0 0;padding-top:20px;border-top:1px solid #E8E0CC;font-size:.95rem} .c b{display:block;font-size:1.5rem;letter-spacing:.08em;color:#181A1F;margin-top:4px;-webkit-user-select:all;user-select:all}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 98 100" aria-hidden="true"><path d="M58 2 14 56h28L30 98 84 38H52z"/></svg>
+  <h1 id="t">Un ami te défie</h1>
+  <p id="p">Dix questions de culture générale, les mêmes pour vous deux. À toi de battre son score.</p>
+  <a class="b go" id="go" href="#">Ouvrir le défi dans Éclair</a>
+  <a class="b st" id="st" href="https://apps.apple.com/fr/app/id6843178499">Installer Éclair sur iPhone</a>
+  <p class="c" id="c">Pas encore l'application ? Installe-la, puis reviens toucher « Ouvrir le défi ».<br>Tu peux aussi entrer ce code dans « Défier un ami » : <b id="k"></b></p>
+</main>
+<script>
+  var m = /[?&]c=([0-9A-Za-z]{4})-?([0-9A-Za-z]{4})(?:[&#]|$)/.exec(location.search), $ = function(i){ return document.getElementById(i); };
+  if(m){ var k = (m[1] + "-" + m[2]).toUpperCase(); $("k").textContent = k; $("go").href = "eclairquiz://defi?c=" + k; }
+  else { $("t").textContent = "Ce lien est incomplet"; $("p").textContent = "Demande à ton ami de te renvoyer son défi."; $("go").hidden = $("c").hidden = true; }
+  if(/Android/i.test(navigator.userAgent)) $("st").hidden = true;      // à remplacer par la fiche Google Play le jour de la sortie Android
+</script>
+</body>
+</html>
